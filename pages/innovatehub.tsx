@@ -8,22 +8,33 @@ import { siteConfig } from "@/lib/siteConfig";
 import { BrandCard } from "@/components/BrandCard";
 import {
   ArrowRight,
-  Shield,
-  Target,
+  ChevronRight,
   Layers3,
   Scale,
-  ChevronRight,
+  Target,
 } from "lucide-react";
 
 const earlyAccessForm = "/forms/early-access.html";
 
+const AOF_BASE =
+  process.env.NEXT_PUBLIC_AOF_BASE_URL || "https://www.abrahamoflondon.org";
+
+const EXTERNAL_ROUTES = {
+  home: `${AOF_BASE}`,
+  blog: `${AOF_BASE}/blog`,
+  downloads: `${AOF_BASE}/downloads`,
+  books: `${AOF_BASE}/books`,
+  ventures: `${AOF_BASE}/ventures`,
+  about: `${AOF_BASE}/about`,
+};
+
 const AOF_URL =
   siteConfig.socialLinks.find((link) => link.label === "Abraham of London")
-    ?.href || "https://www.abrahamoflondon.org";
+    ?.href || AOF_BASE;
 
 const baseSiteUrl =
   (typeof siteConfig.siteUrl === "string" && siteConfig.siteUrl.trim()) ||
-  "https://www.abrahamoflondon.org";
+  AOF_BASE;
 
 const canonicalUrl = `${baseSiteUrl.replace(/\/$/, "")}/innovatehub`;
 
@@ -158,7 +169,7 @@ export default function InnovateHub(): JSX.Element {
                       embodied proof layer.
                     </p>
                     <p className="text-[10px] uppercase tracking-[0.24em] text-softGold/80">
-                      {year} · Strategy · Ethics · Execution
+                      {year} • Strategy • Ethics • Execution
                     </p>
                   </div>
                 </aside>
@@ -229,7 +240,9 @@ export default function InnovateHub(): JSX.Element {
                   </p>
                 </div>
                 <Link
-                  href="/ventures"
+                  href={EXTERNAL_ROUTES.ventures}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="text-xs font-semibold uppercase tracking-[0.18em] text-softGold hover:text-amber-200"
                 >
                   View all ventures
@@ -272,7 +285,7 @@ export default function InnovateHub(): JSX.Element {
               </div>
 
               <p className="mt-3 text-[0.7rem] uppercase tracking-[0.2em] text-softGold/80">
-                {year} · No hype. Just work.
+                {year} • No hype. Just work.
               </p>
             </section>
 

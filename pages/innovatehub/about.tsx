@@ -3,7 +3,7 @@ import * as React from "react";
 import Head from "next/head";
 import Link from "next/link";
 import Layout from "@/components/Layout";
-import { getPageTitle, routes } from "@/lib/siteConfig";
+import { getPageTitle } from "@/lib/siteConfig";
 import {
   ArrowRight,
   ChevronDown,
@@ -11,10 +11,21 @@ import {
   Layers3,
   Moon,
   Scale,
-  Shield,
   SunMedium,
   Target,
 } from "lucide-react";
+
+const AOF_BASE =
+  process.env.NEXT_PUBLIC_AOF_BASE_URL || "https://www.abrahamoflondon.org";
+
+const EXTERNAL_ROUTES = {
+  home: `${AOF_BASE}`,
+  blog: `${AOF_BASE}/blog`,
+  downloads: `${AOF_BASE}/downloads`,
+  books: `${AOF_BASE}/books`,
+  ventures: `${AOF_BASE}/ventures`,
+  about: `${AOF_BASE}/about`,
+};
 
 const PRINCIPLES = [
   {
@@ -562,7 +573,9 @@ const InnovateHubAboutPage = (): JSX.Element => {
 
             <div className="flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4">
               <Link
-                href={routes.blog}
+                href={EXTERNAL_ROUTES.blog}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center justify-center rounded-xl bg-white/10 px-6 py-3 text-sm font-semibold uppercase tracking-wide shadow-lg transition hover:bg-white/15 md:text-base"
               >
                 Read InnovateHub insights
@@ -570,7 +583,9 @@ const InnovateHubAboutPage = (): JSX.Element => {
               </Link>
 
               <Link
-                href={routes.downloads}
+                href={EXTERNAL_ROUTES.downloads}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center justify-center rounded-xl border border-slate-600 bg-slate-900/80 px-6 py-3 text-sm font-semibold uppercase tracking-wide shadow-lg transition hover:bg-slate-900 md:text-base"
               >
                 Download playbooks &amp; tools
