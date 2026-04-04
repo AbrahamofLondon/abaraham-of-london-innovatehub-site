@@ -17,7 +17,6 @@ import Layout from "@/components/Layout";
 import { siteConfig, getFeaturedVentures } from "@/lib/siteConfig";
 import { BrandCard } from "@/components/BrandCard";
 
-// Real featured posts surfaced on the homepage
 type FeaturedPost = {
   slug: string;
   title: string;
@@ -46,7 +45,6 @@ export default function Home(): JSX.Element {
   const [isDark, setIsDark] = React.useState(true);
   const [mounted, setMounted] = React.useState(false);
 
-  // Theme management
   React.useEffect(() => {
     setMounted(true);
     try {
@@ -76,7 +74,6 @@ export default function Home(): JSX.Element {
     });
   };
 
-  // Avoid hydration mismatch
   if (!mounted) {
     return (
       <Layout title={siteConfig.title}>
@@ -101,13 +98,12 @@ export default function Home(): JSX.Element {
     },
   };
 
-  // Theme classes
   const shellClass = isDark
-    ? "min-h-screen bg-gradient-to-br from-deepCharcoal via-gray-900 to-black text-cream"
-    : "min-h-screen bg-gradient-to-br from-warmWhite via-cream to-white text-ink";
+    ? "min-h-screen bg-[linear-gradient(180deg,#040404_0%,#0b1020_40%,#050608_100%)] text-cream"
+    : "min-h-screen bg-[linear-gradient(180deg,#f8f7f2_0%,#eef3f9_46%,#ffffff_100%)] text-ink";
 
   const cardClass = isDark
-    ? "border-white/10 bg-white/5 hover:border-softGold/30 hover:bg-white/10 backdrop-blur-sm"
+    ? "border-white/10 bg-white/[0.04] hover:border-softGold/30 hover:bg-white/[0.08] backdrop-blur-sm"
     : "border-lightGrey bg-white hover:border-forest/30 hover:shadow-xl";
 
   const primaryButtonClass = isDark
@@ -128,19 +124,22 @@ export default function Home(): JSX.Element {
         <meta property="og:title" content={siteConfig.title} />
         <meta property="og:description" content={siteConfig.description} />
         <meta property="og:type" content="website" />
-        <meta name="theme-color" content={isDark ? "#0f172a" : "#f7f5ee"} />
+        <meta name="theme-color" content={isDark ? "#0b1020" : "#f8f7f2"} />
         <link rel="canonical" href={siteConfig.siteUrl} />
         <script
           type="application/ld+json"
-          // eslint-disable-next-line react/no-danger
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         />
       </Head>
 
       <Layout title={siteConfig.title}>
         <div className={shellClass}>
-          <div className="mx-auto max-w-7xl px-4 py-16 md:py-24">
-            {/* Header with theme toggle */}
+          <div className="pointer-events-none absolute inset-0 overflow-hidden">
+            <div className="absolute left-[-10%] top-[-18%] h-[680px] w-[980px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(201,169,106,0.10)_0%,rgba(201,169,106,0.035)_28%,transparent_74%)] blur-[120px]" />
+            <div className="absolute right-[-6%] top-[10%] h-[420px] w-[420px] rounded-full bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.04)_0%,rgba(255,255,255,0.014)_30%,transparent_72%)] blur-[120px]" />
+          </div>
+
+          <div className="relative mx-auto max-w-7xl px-4 py-16 md:py-24">
             <div className="mb-12 flex items-start justify-between gap-4">
               <div>
                 <p
@@ -152,7 +151,6 @@ export default function Home(): JSX.Element {
                 </p>
               </div>
 
-              {/* Theme Toggle */}
               <button
                 type="button"
                 onClick={toggleTheme}
@@ -177,18 +175,17 @@ export default function Home(): JSX.Element {
               </button>
             </div>
 
-            {/* Hero Section */}
             <header className="py-16 text-center">
+              <div className="mb-5 flex justify-center">
+                <span className={`h-px w-14 ${isDark ? "bg-softGold/60" : "bg-forest/40"}`} />
+              </div>
+
               <div className="mb-8 flex justify-center">
-                <div
-                  className={`rounded-3xl p-8 ${
-                    isDark ? "bg-white/5" : "bg-forest/5"
-                  }`}
-                >
-                  <h1 className="font-serif text-5xl font-bold tracking-tight md:text-7xl">
+                <div className={`${isDark ? "bg-white/[0.04]" : "bg-forest/5"} rounded-[28px] border border-white/10 p-8`}>
+                  <h1 className="font-serif text-5xl font-light tracking-tight md:text-7xl">
                     Abraham{" "}
                     <span
-                      className={`mt-2 block ${
+                      className={`mt-2 block italic ${
                         isDark ? "text-softGold" : "text-forest"
                       }`}
                     >
@@ -199,13 +196,13 @@ export default function Home(): JSX.Element {
               </div>
 
               <p
-                className={`mx-auto mt-8 max-w-3xl text-2xl leading-relaxed md:text-3xl ${
+                className={`mx-auto mt-8 max-w-4xl text-2xl leading-relaxed md:text-3xl ${
                   isDark ? "text-gray-200" : "text-deepCharcoal"
                 }`}
               >
                 {siteConfig.brand.tagline}
                 <span
-                  className={`mt-4 block text-xl ${
+                  className={`mt-4 block text-lg md:text-xl ${
                     isDark ? "text-gray-300" : "text-slate-600"
                   }`}
                 >
@@ -230,7 +227,6 @@ export default function Home(): JSX.Element {
               </div>
             </header>
 
-            {/* Core Values */}
             <section className="mt-24">
               <div className="mb-16 text-center">
                 <h2
@@ -245,8 +241,8 @@ export default function Home(): JSX.Element {
                     isDark ? "text-gray-300" : "text-slate-700"
                   }`}
                 >
-                  Every venture, partnership, and initiative is built upon these
-                  foundational values.
+                  Every venture, partnership, and initiative is built on
+                  foundational convictions rather than fashionable noise.
                 </p>
               </div>
 
@@ -254,7 +250,7 @@ export default function Home(): JSX.Element {
                 {siteConfig.brand.values.map((value, index) => (
                   <div
                     key={value}
-                    className={`transform rounded-2xl border p-8 text-center transition-all duration-300 hover:-translate-y-2 ${cardClass}`}
+                    className={`transform rounded-[24px] border p-8 text-center transition-all duration-300 hover:-translate-y-2 ${cardClass}`}
                   >
                     <div
                       className={`mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-xl p-3 ${
@@ -304,7 +300,6 @@ export default function Home(): JSX.Element {
               </div>
             </section>
 
-            {/* Featured Ventures */}
             <section className="mt-24">
               <div className="mb-16 text-center">
                 <h2
@@ -319,8 +314,7 @@ export default function Home(): JSX.Element {
                     isDark ? "text-gray-300" : "text-slate-700"
                   }`}
                 >
-                  A curated portfolio of initiatives designed for lasting impact
-                  across multiple domains.
+                  A governed portfolio of initiatives designed for long-term weight.
                 </p>
               </div>
 
@@ -345,11 +339,10 @@ export default function Home(): JSX.Element {
               </div>
             </section>
 
-            {/* Thought Leadership + Latest Insights */}
             <section
-              className={`mt-24 rounded-3xl border p-12 ${
+              className={`mt-24 rounded-[30px] border p-12 ${
                 isDark
-                  ? "border-white/10 bg-white/5"
+                  ? "border-white/10 bg-white/[0.04]"
                   : "border-lightGrey bg-white shadow-2xl"
               }`}
             >
@@ -367,9 +360,8 @@ export default function Home(): JSX.Element {
                       isDark ? "text-gray-300" : "text-slate-700"
                     }`}
                   >
-                    Insights on fatherhood, legacy building, strategic
-                    leadership, and creating ventures that stand the test of
-                    time.
+                    Essays, frameworks, and reflections on fatherhood, leadership,
+                    legacy, resilience, and the work of building what endures.
                   </p>
                   <div className="flex flex-wrap gap-4">
                     <Link
@@ -388,8 +380,8 @@ export default function Home(): JSX.Element {
                 </div>
 
                 <div
-                  className={`rounded-2xl p-8 ${
-                    isDark ? "bg-white/5" : "bg-forest/5"
+                  className={`rounded-[24px] p-8 ${
+                    isDark ? "bg-white/[0.04]" : "bg-forest/5"
                   }`}
                 >
                   <BookOpen
@@ -436,23 +428,21 @@ export default function Home(): JSX.Element {
               </div>
             </section>
 
-            {/* Call to Action */}
             <section className="mt-24 text-center">
               <h2
                 className={`mb-6 font-serif text-4xl font-bold ${
                   isDark ? "text-cream" : "text-deepCharcoal"
                 }`}
               >
-                Begin the Conversation
+                Begin the conversation
               </h2>
               <p
                 className={`mx-auto mb-8 max-w-2xl text-lg ${
                   isDark ? "text-gray-300" : "text-slate-700"
                 }`}
               >
-                Whether you&apos;re exploring partnership opportunities, seeking
-                strategic guidance, or simply want to connect around shared
-                values, we welcome the dialogue.
+                Whether you are exploring partnership, seeking strategic
+                guidance, or simply recognising the same pattern, the dialogue is welcome.
               </p>
               <div className="flex flex-wrap justify-center gap-4">
                 <Link
@@ -469,143 +459,6 @@ export default function Home(): JSX.Element {
                 </Link>
               </div>
             </section>
-
-            {/* Enhanced Footer */}
-            <footer
-              className={`mt-24 border-t pt-12 ${
-                isDark ? "border-white/10" : "border-lightGrey"
-              }`}
-            >
-              <div className="grid gap-8 md:grid-cols-4">
-                <div>
-                  <h4 className="mb-4 font-serif text-lg font-semibold">
-                    {siteConfig.brand.name}
-                  </h4>
-                  <p
-                    className={`text-sm ${
-                      isDark ? "text-gray-400" : "text-slate-600"
-                    }`}
-                  >
-                    {siteConfig.brand.tagline}
-                  </p>
-                </div>
-
-                <div>
-                  <h4 className="mb-4 font-serif text-lg font-semibold">
-                    Explore
-                  </h4>
-                  <nav className="flex flex-col gap-2">
-                    <Link
-                      href="/about"
-                      className={`text-sm hover:underline ${
-                        isDark
-                          ? "text-gray-400 hover:text-softGold"
-                          : "text-slate-600 hover:text-forest"
-                      }`}
-                    >
-                      Our Story
-                    </Link>
-                    <Link
-                      href="/ventures"
-                      className={`text-sm hover:underline ${
-                        isDark
-                          ? "text-gray-400 hover:text-softGold"
-                          : "text-slate-600 hover:text-forest"
-                      }`}
-                    >
-                      Ventures
-                    </Link>
-                    <Link
-                      href="/blog"
-                      className={`text-sm hover:underline ${
-                        isDark
-                          ? "text-gray-400 hover:text-softGold"
-                          : "text-slate-600 hover:text-forest"
-                      }`}
-                    >
-                      Insights
-                    </Link>
-                    <Link
-                      href="/contact"
-                      className={`text-sm hover:underline ${
-                        isDark
-                          ? "text-gray-400 hover:text-softGold"
-                          : "text-slate-600 hover:text-forest"
-                      }`}
-                    >
-                      Contact
-                    </Link>
-                  </nav>
-                </div>
-
-                <div>
-                  <h4 className="mb-4 font-serif text-lg font-semibold">
-                    Ventures
-                  </h4>
-                  <nav className="flex flex-col gap-2">
-                    {(siteConfig.ventures || []).map((venture) => (
-                      <a
-                        key={venture.title}
-                        href={venture.href}
-                        className={`text-sm hover:underline ${
-                          isDark
-                            ? "text-gray-400 hover:text-softGold"
-                            : "text-slate-600 hover:text-forest"
-                        }`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        {venture.title}
-                      </a>
-                    ))}
-                  </nav>
-                </div>
-
-                <div>
-                  <h4 className="mb-4 font-serif text-lg font-semibold">
-                    Connect
-                  </h4>
-                  <nav className="flex flex-col gap-2">
-                    {(siteConfig.socialLinks || [])
-                      .filter((link) => link.label !== "Abraham of London")
-                      .map((link) => (
-                        <a
-                          key={link.label}
-                          href={link.href}
-                          className={`text-sm hover:underline ${
-                            isDark
-                              ? "text-gray-400 hover:text-softGold"
-                              : "text-slate-600 hover:text-forest"
-                          }`}
-                          target={link.external ? "_blank" : undefined}
-                          rel={
-                            link.external ? "noopener noreferrer" : undefined
-                          }
-                        >
-                          {link.label}
-                        </a>
-                      ))}
-                  </nav>
-                </div>
-              </div>
-
-              <div
-                className={`mt-12 border-t pt-8 text-center ${
-                  isDark ? "border-white/10" : "border-lightGrey"
-                }`}
-              >
-                <p
-                  className={`text-sm ${
-                    isDark ? "text-gray-500" : "text-slate-500"
-                  }`}
-                >
-                  {siteConfig.copyright}
-                  <span className="mt-2 block text-xs">
-                    Built with discipline, designed for legacy.
-                  </span>
-                </p>
-              </div>
-            </footer>
           </div>
         </div>
       </Layout>
