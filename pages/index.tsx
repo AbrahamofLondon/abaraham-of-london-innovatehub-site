@@ -24,6 +24,19 @@ type FeaturedPost = {
   tag: string;
 };
 
+const AOF_BASE =
+  process.env.NEXT_PUBLIC_AOF_BASE_URL || "https://www.abrahamoflondon.org";
+
+const EXTERNAL_ROUTES = {
+  home: `${AOF_BASE}`,
+  blog: `${AOF_BASE}/blog`,
+  books: `${AOF_BASE}/books`,
+  downloads: `${AOF_BASE}/downloads`,
+  ventures: `${AOF_BASE}/ventures`,
+  about: `${AOF_BASE}/about`,
+  post: (slug: string) => `${AOF_BASE}/${slug.replace(/^\/+/, "")}`,
+};
+
 const FEATURED_POSTS: FeaturedPost[] = [
   {
     slug: "when-the-storm-finds-you",
@@ -177,11 +190,19 @@ export default function Home(): JSX.Element {
 
             <header className="py-16 text-center">
               <div className="mb-5 flex justify-center">
-                <span className={`h-px w-14 ${isDark ? "bg-softGold/60" : "bg-forest/40"}`} />
+                <span
+                  className={`h-px w-14 ${
+                    isDark ? "bg-softGold/60" : "bg-forest/40"
+                  }`}
+                />
               </div>
 
               <div className="mb-8 flex justify-center">
-                <div className={`${isDark ? "bg-white/[0.04]" : "bg-forest/5"} rounded-[28px] border border-white/10 p-8`}>
+                <div
+                  className={`${
+                    isDark ? "bg-white/[0.04]" : "bg-forest/5"
+                  } rounded-[28px] border border-white/10 p-8`}
+                >
                   <h1 className="font-serif text-5xl font-light tracking-tight md:text-7xl">
                     Abraham{" "}
                     <span
@@ -314,7 +335,8 @@ export default function Home(): JSX.Element {
                     isDark ? "text-gray-300" : "text-slate-700"
                   }`}
                 >
-                  A governed portfolio of initiatives designed for long-term weight.
+                  A governed portfolio of initiatives designed for long-term
+                  weight.
                 </p>
               </div>
 
@@ -360,18 +382,23 @@ export default function Home(): JSX.Element {
                       isDark ? "text-gray-300" : "text-slate-700"
                     }`}
                   >
-                    Essays, frameworks, and reflections on fatherhood, leadership,
-                    legacy, resilience, and the work of building what endures.
+                    Essays, frameworks, and reflections on fatherhood,
+                    leadership, legacy, resilience, and the work of building
+                    what endures.
                   </p>
                   <div className="flex flex-wrap gap-4">
                     <Link
-                      href="/blog"
+                      href={EXTERNAL_ROUTES.blog}
+                      target="_blank"
+                      rel="noopener noreferrer"
                       className={`rounded-full px-6 py-3 font-semibold transition-all ${primaryButtonClass}`}
                     >
                       Read the Blog
                     </Link>
                     <Link
-                      href="/books"
+                      href={EXTERNAL_ROUTES.books}
+                      target="_blank"
+                      rel="noopener noreferrer"
                       className={`rounded-full border px-6 py-3 font-semibold transition-all ${secondaryButtonClass}`}
                     >
                       Explore Books
@@ -401,7 +428,9 @@ export default function Home(): JSX.Element {
                     {FEATURED_POSTS.map((post) => (
                       <Link
                         key={post.slug}
-                        href={`/${post.slug}`}
+                        href={EXTERNAL_ROUTES.post(post.slug)}
+                        target="_blank"
+                        rel="noopener noreferrer"
                         className="block rounded-xl bg-black/5 p-3 text-sm transition hover:bg-black/10 dark:bg-black/40 dark:hover:bg-black/60"
                       >
                         <p className="text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-softGold">
@@ -442,7 +471,8 @@ export default function Home(): JSX.Element {
                 }`}
               >
                 Whether you are exploring partnership, seeking strategic
-                guidance, or simply recognising the same pattern, the dialogue is welcome.
+                guidance, or simply recognising the same pattern, the dialogue
+                is welcome.
               </p>
               <div className="flex flex-wrap justify-center gap-4">
                 <Link

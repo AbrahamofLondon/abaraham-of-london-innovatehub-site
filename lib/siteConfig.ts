@@ -27,27 +27,17 @@ export type Venture = {
   featured?: boolean;
 };
 
-/**
- * Canonical route identifiers supported by this app.
- * (InnovateHub is treated as an external microsite.)
- */
 export type RouteId =
   | "home"
   | "about"
-  | "blogIndex"
-  | "contentIndex"
-  | "booksIndex"
+  | "innovatehubAbout"
   | "ventures"
-  | "downloadsIndex"
-  | "strategyLanding"
   | "contact"
   | "thankYou";
 
 export interface RouteConfig {
   id: RouteId;
-  /** Canonical pathname, ALWAYS starting with "/" */
   path: string;
-  /** Optional label used in navigation */
   label?: string;
 }
 
@@ -84,40 +74,37 @@ export type SiteConfig = {
 // 2. CONFIGURATION VALUES
 // -----------------------------------------------------------------------------
 
-const BASE_TITLE = "Abraham of London";
+const BASE_TITLE = "InnovateHub";
 
-/**
- * Helper to determine the base URL cleanly.
- */
 const getSiteUrl = (): string => {
   if (process.env.NEXT_PUBLIC_SITE_URL) return process.env.NEXT_PUBLIC_SITE_URL;
   if (process.env.URL) return process.env.URL;
   if (process.env.DEPLOY_PRIME_URL) return process.env.DEPLOY_PRIME_URL;
-
-  return "https://www.abrahamoflondon.org";
+  return "https://innovatehub.abrahamoflondon.org";
 };
 
 const SITE_URL = getSiteUrl().replace(/\/+$/, "");
 
-// Venture URLs via env helpers
+const AOF_URL = getVentureUrl(
+  "AOF_URL",
+  "https://www.abrahamoflondon.org"
+).replace(/\/+$/, "");
+
 const INNOVATEHUB_URL = getVentureUrl(
   "INNOVATEHUB_URL",
   "https://innovatehub.abrahamoflondon.org"
-);
+).replace(/\/+$/, "");
 
 const ALOMARADA_URL = getVentureUrl(
   "ALOMARADA_URL",
   "https://alomarada.com"
-);
+).replace(/\/+$/, "");
 
 const ENDURELUXE_URL = getVentureUrl(
   "ENDURELUXE_URL",
   "https://alomarada.com/endureluxe"
-);
+).replace(/\/+$/, "");
 
-/**
- * Single source of truth for page title composition.
- */
 const buildPageTitle = (pageTitle?: string): string => {
   const base = BASE_TITLE;
   if (!pageTitle || typeof pageTitle !== "string") return base;
@@ -128,7 +115,7 @@ export const siteConfig = {
   title: BASE_TITLE,
   author: "Abraham of London",
   description:
-    "Official site of Abraham of London — author, strategist, and fatherhood advocate. Strategic ventures in advisory, innovation, and legacy building.",
+    "InnovateHub is a serious build-space for founders, leaders, and institutions who want strategic clarity, disciplined execution, and principled venture design.",
 
   siteUrl: SITE_URL,
 
@@ -175,12 +162,11 @@ export const siteConfig = {
       external: true,
       color: "#25D366",
     },
-    // Primary brand link
     {
-      href: SITE_URL,
+      href: AOF_URL,
       label: "Abraham of London",
       icon: "",
-      external: false,
+      external: true,
       color: "#002E6E",
     },
   ] as const,
@@ -191,39 +177,39 @@ export const siteConfig = {
   twitterImage: "/assets/images/social/twitter-image.webp",
   authorImage: "/assets/images/profile/abraham-of-london.jpg",
 
-  themeBackground: "#f7f5ee",
+  themeBackground: "#0b1020",
 
   ventures: [
-    {
-      initials: "AØL",
-      title: "Abraham of London",
-      description:
-        "Strategic stewardship, thought leadership, and the standards that hold the family together. Fatherhood advocacy, legacy building, and principled leadership.",
-      href: SITE_URL,
-      cta: "You're here",
-      muted: true,
-      themeColor: "#002E6E",
-      status: "active",
-      category: "community",
-      featured: true,
-    },
     {
       initials: "IH",
       title: "InnovateHub",
       description:
-        "Product and service strategy and hands-on build support for founders who want to trade with integrity and pace. Innovation consulting and capability building.",
+        "A serious build-space for founders, leaders, and institutions who want clear thinking, disciplined execution, and integrity at the core of what they build.",
       href: INNOVATEHUB_URL,
-      cta: "Visit InnovateHub",
+      cta: "You’re here",
+      muted: true,
       themeColor: "#174b35",
       status: "active",
       category: "advisory",
       featured: true,
     },
     {
+      initials: "AØL",
+      title: "Abraham of London",
+      description:
+        "The narrative headquarters: worldview, thought leadership, fatherhood, strategy, and legacy work across the wider ecosystem.",
+      href: AOF_URL,
+      cta: "Visit Abraham of London",
+      themeColor: "#002E6E",
+      status: "active",
+      category: "media",
+      featured: true,
+    },
+    {
       initials: "AL",
       title: "Alomarada",
       description:
-        "Business advisory guiding investors and mentoring African-diaspora entrepreneurs to develop African markets through ethical exploration of market gaps—with a practical commitment to unlocking the continent's staggering human capital.",
+        "Business advisory, market-entry strategy, and institutional guidance for complex and emerging markets.",
       href: ALOMARADA_URL,
       cta: "Visit Alomarada",
       themeColor: "#D35400",
@@ -235,7 +221,7 @@ export const siteConfig = {
       initials: "EL",
       title: "Endureluxe",
       description:
-        "A community-driven fitness and lifestyle venture uniting everyday athletes, founders, and professionals around disciplined training, sustainable health, and gear that can keep up.",
+        "A community-driven fitness and lifestyle venture built around disciplined training, sustainable health, and durable performance culture.",
       href: ENDURELUXE_URL,
       cta: "Explore Endureluxe",
       themeColor: "#5C6A72",
@@ -246,37 +232,37 @@ export const siteConfig = {
   ] as const,
 
   keywords: [
+    "InnovateHub",
     "Abraham of London",
-    "fatherhood",
-    "legacy building",
-    "strategic advisory",
+    "venture building",
+    "strategic clarity",
+    "disciplined execution",
     "innovation consulting",
-    "African diaspora",
+    "ethical entrepreneurship",
+    "founder support",
     "business strategy",
     "leadership",
-    "venture building",
     "Alomarada",
-    "InnovateHub",
     "Endureluxe",
   ],
 
   language: "en-GB",
   locale: "en_GB",
   timezone: "Europe/London",
-  copyright: `© ${new Date().getFullYear()} Abraham of London. All rights reserved.`,
-  foundingYear: 2020,
+  copyright: `© ${new Date().getFullYear()} InnovateHub. All rights reserved.`,
+  foundingYear: 2025,
 
   brand: {
-    name: "Abraham of London",
-    tagline: "Strategic stewardship for generational impact",
+    name: "InnovateHub",
+    tagline: "Where serious ideas mature into enduring ventures",
     mission:
-      "To build durable ventures and communities rooted in faith, responsibility, and legacy that outlast any one individual.",
+      "To help founders, leaders, and institutions build durable ventures through strategic clarity, disciplined execution, and principled standards.",
     values: [
-      "Faith-rooted leadership",
+      "Truth before tactics",
       "Strategic discipline",
-      "Generational thinking",
-      "Community focus",
-      "Excellence in execution",
+      "Reality-based design",
+      "Ethical execution",
+      "Legacy mindset",
       "Sustainable impact",
     ],
   },
@@ -292,35 +278,15 @@ export const siteConfig = {
       path: "/about",
       label: "About",
     },
-    blogIndex: {
-      id: "blogIndex",
-      path: "/blog",
-      label: "Insights",
-    },
-    contentIndex: {
-      id: "contentIndex",
-      path: "/content",
-      label: "All Content",
-    },
-    booksIndex: {
-      id: "booksIndex",
-      path: "/books",
-      label: "Books",
+    innovatehubAbout: {
+      id: "innovatehubAbout",
+      path: "/innovatehub/about",
+      label: "InnovateHub About",
     },
     ventures: {
       id: "ventures",
       path: "/ventures",
       label: "Ventures",
-    },
-    downloadsIndex: {
-      id: "downloadsIndex",
-      path: "/downloads",
-      label: "Downloads",
-    },
-    strategyLanding: {
-      id: "strategyLanding",
-      path: "/strategy",
-      label: "Strategy",
     },
     contact: {
       id: "contact",
@@ -341,9 +307,6 @@ export const siteConfig = {
 // 3. HELPER FUNCTIONS
 // -----------------------------------------------------------------------------
 
-/**
- * Normalise a path – always leading slash, no trailing slash (except "/").
- */
 function normalisePath(raw: string): string {
   const s = String(raw || "").trim();
   if (!s) return "/";
@@ -352,9 +315,6 @@ function normalisePath(raw: string): string {
   return withLead.replace(/\/+$/, "");
 }
 
-/**
- * Look up the canonical path for a given route id.
- */
 export function getRoutePath(id: RouteId): string {
   const cfg = siteConfig.routes[id];
   if (!cfg) {
@@ -367,36 +327,31 @@ export function getRoutePath(id: RouteId): string {
   return normalisePath(cfg.path);
 }
 
-/**
- * Build an internal href from either a route id or a raw path.
- */
 export function internalHref(target: RouteId | string): string {
-  // RouteId by key check
-  if (typeof target === "string" && (siteConfig.routes as Record<string, RouteConfig>)[target]) {
+  if (
+    typeof target === "string" &&
+    (siteConfig.routes as Record<string, RouteConfig>)[target]
+  ) {
     return getRoutePath(target as RouteId);
   }
 
   if (typeof target === "string") {
-    // Already a usable href
     if (
       target.startsWith("/") ||
       target.startsWith("#") ||
       target.startsWith("mailto:") ||
-      target.startsWith("tel:")
+      target.startsWith("tel:") ||
+      /^https?:\/\//.test(target)
     ) {
-      return normalisePath(target);
+      return target.startsWith("http") ? target : normalisePath(target);
     }
-    // Treat as path fragment
+
     return normalisePath(`/${target}`);
   }
 
-  // RouteId fallback
   return getRoutePath(target);
 }
 
-/**
- * Build an absolute URL safely (for OG tags, emails, sitemaps, etc.).
- */
 export function absUrl(path: string | RouteId): string {
   const href = typeof path === "string" ? internalHref(path) : getRoutePath(path);
   if (/^https?:\/\//.test(href)) return href;
@@ -410,16 +365,10 @@ export function absUrl(path: string | RouteId): string {
   return `${siteConfig.siteUrl}${href === "/" ? "" : href}`;
 }
 
-/**
- * Compose a page title consistently.
- */
 export function getPageTitle(pageTitle?: string): string {
   return buildPageTitle(pageTitle);
 }
 
-/**
- * Check if a route is active (for navigation highlighting).
- */
 export function isActiveRoute(
   currentPath: string,
   target: RouteId | string
@@ -434,15 +383,9 @@ export function isActiveRoute(
   return normalizedCurrent.startsWith(targetPath);
 }
 
-/**
- * Returns a full URL for the given path (legacy helper).
- */
 export const absUrlLegacy = (path: string): string =>
   `${siteConfig.siteUrl}${path.startsWith("/") ? "" : "/"}${path}`;
 
-/**
- * Get venture by slug/identifier.
- */
 export const getVenture = (slug: string): Venture | undefined => {
   if (!slug) return undefined;
   const normalized = slug.toLowerCase();
@@ -453,43 +396,25 @@ export const getVenture = (slug: string): Venture | undefined => {
   );
 };
 
-/**
- * Get featured ventures (for homepage highlights).
- */
 export const getFeaturedVentures = (): readonly Venture[] =>
   siteConfig.ventures.filter((venture) => venture.featured === true);
 
-/**
- * Get active ventures.
- */
 export const getActiveVentures = (): readonly Venture[] =>
   siteConfig.ventures.filter((venture) => venture.status === "active");
 
-/**
- * Get ventures by category.
- */
 export const getVenturesByCategory = (
   category: NonNullable<Venture["category"]>
 ): readonly Venture[] =>
   siteConfig.ventures.filter((venture) => venture.category === category);
 
-/**
- * Get ventures by status.
- */
 export const getVenturesByStatus = (
   status: NonNullable<Venture["status"]>
 ): readonly Venture[] =>
   siteConfig.ventures.filter((venture) => venture.status === status);
 
-/**
- * Get social link by label.
- */
 export const getSocialLink = (label: string): SocialLink | undefined =>
   siteConfig.socialLinks.find((link) => link.label === label);
 
-/**
- * Get primary contact information.
- */
 export const getPrimaryContact = (): { email: string; phone: string } => {
   const phoneLink = siteConfig.socialLinks.find(
     (link) => link.label === "Phone"
@@ -500,15 +425,9 @@ export const getPrimaryContact = (): { email: string; phone: string } => {
   };
 };
 
-/**
- * Check if a link should open externally.
- */
 export const shouldOpenExternally = (link: SocialLink): boolean =>
   link.external === true;
 
-/**
- * Validate venture data structure.
- */
 export const validateVenture = (venture: Venture): boolean =>
   Boolean(
     venture.title &&
@@ -518,16 +437,11 @@ export const validateVenture = (venture: Venture): boolean =>
       venture.initials
   );
 
-// Convenience exports for common routes
 export const routes = {
   home: siteConfig.routes.home.path,
   about: siteConfig.routes.about.path,
-  blog: siteConfig.routes.blogIndex.path,
-  content: siteConfig.routes.contentIndex.path,
-  books: siteConfig.routes.booksIndex.path,
+  innovatehubAbout: siteConfig.routes.innovatehubAbout.path,
   ventures: siteConfig.routes.ventures.path,
-  downloads: siteConfig.routes.downloadsIndex.path,
-  strategy: siteConfig.routes.strategyLanding.path,
   contact: siteConfig.routes.contact.path,
   thankYou: siteConfig.routes.thankYou.path,
 } as const;
